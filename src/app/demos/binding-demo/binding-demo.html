@@ -1,0 +1,64 @@
+<section class="demo">
+  <h2>Demostración interactiva</h2>
+
+  <div class="demo-panel">
+    <h3>Contador interactivo</h3>
+
+    <p>
+      Experimenta con la interpolación,
+      el property binding y el event binding.
+    </p>
+
+    <output class="contador" aria-live="polite">
+      {{ contador() }}
+    </output>
+
+    <div class="acciones">
+      <button
+        type="button"
+        (click)="disminuir()"
+        [disabled]="contador() === 0">
+        - Disminuir
+      </button>
+
+      <button type="button" (click)="incrementar()">
+        + Incrementar
+      </button>
+
+      <button
+        type="button"
+        class="secundario"
+        (click)="reiniciar()">
+        Reiniciar
+      </button>
+    </div>
+  </div>
+
+  <div class="demo-panel">
+    <h3>Vinculación bidireccional</h3>
+
+    <p>
+      Introduce tu nombre y observa cómo
+      se actualiza el mensaje automáticamente.
+    </p>
+
+    <label for="demo-nombre">Tu nombre</label>
+
+    <input
+      id="demo-nombre"
+      type="text"
+      placeholder="Escribe tu nombre"
+      [(ngModel)]="nombre">
+
+    <p class="saludo">
+      ¡Hola, {{ nombre.trim() || 'visitante' }}!
+    </p>
+
+    <button
+      type="button"
+      class="secundario"
+      (click)="limpiarNombre()">
+      Limpiar
+    </button>
+  </div>
+</section>

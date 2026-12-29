@@ -1,0 +1,62 @@
+<section class="forms-demo">
+
+  <h2>Valoración de una lección</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="enviar()">
+
+    <label for="tema">Tema</label>
+
+    <input
+      id="tema"
+      type="text"
+      formControlName="tema"
+      placeholder="Ej. Componentes de Angular"
+      required
+    >
+
+    @if (formulario.controls.tema.touched &&
+         formulario.controls.tema.invalid) {
+      <small class="error">El tema es obligatorio.</small>
+    }
+
+    <label for="comentario">Comentario</label>
+
+    <textarea
+      id="comentario"
+      formControlName="comentario"
+      rows="4"
+      placeholder="Escribe tu valoración..."
+      required
+    ></textarea>
+
+    @if (formulario.controls.comentario.touched &&
+         formulario.controls.comentario.invalid) {
+      <small class="error">
+        El comentario debe contener al menos 10 caracteres.
+      </small>
+    }
+
+    <div class="actions">
+
+      <button
+        type="submit"
+        [disabled]="formulario.invalid">
+        Enviar valoración
+      </button>
+
+      <button type="button" (click)="limpiar()">
+        Limpiar
+      </button>
+
+    </div>
+
+  </form>
+
+  @if (resultado()) {
+    <div class="resultado" role="status">
+      <strong>Datos procesados:</strong>
+      <p>{{ resultado() }}</p>
+    </div>
+  }
+
+</section>

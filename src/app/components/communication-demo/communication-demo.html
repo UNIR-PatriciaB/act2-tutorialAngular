@@ -1,0 +1,44 @@
+<div class="communication-demo">
+
+  <h2>Demostración interactiva</h2>
+
+  <div class="parent-panel">
+
+    <h3>Componente padre</h3>
+
+    <label for="message">Mensaje enviado al hijo:</label>
+
+    <input
+      id="message"
+      type="text"
+      [value]="message()"
+      (input)="updateMessage($event)"
+    >
+
+    <app-message-child
+      [message]="message()"
+      (response)="receiveResponse($event)">
+    </app-message-child>
+
+    <div class="response-panel">
+
+      <h4>Respuesta recibida del hijo</h4>
+
+      @if (response()) {
+        <p>{{ response() }}</p>
+      } @else {
+        <p>Todavía no se ha recibido ninguna respuesta.</p>
+      }
+
+      <button
+        type="button"
+        (click)="clearResponse()"
+        [disabled]="!response()">
+        Limpiar respuesta
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

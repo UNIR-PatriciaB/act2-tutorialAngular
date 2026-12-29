@@ -1,0 +1,52 @@
+<section class="signals-demo">
+
+  <h2>Estado del curso</h2>
+
+  <p>Ejemplo de reactividad mediante signal() y computed().</p>
+
+  <div class="estado">
+
+    <div>
+      <span class="cantidad">
+        {{ completadas() }} / {{ total }}
+      </span>
+
+      <p>Lecciones completadas</p>
+    </div>
+
+    <span class="porcentaje">
+      {{ progreso() }}%
+    </span>
+
+  </div>
+
+  <progress
+    [value]="completadas()"
+    [max]="total"
+    aria-label="Progreso del curso">
+  </progress>
+
+  <label for="progreso">
+    Modificar lecciones completadas
+  </label>
+
+  <input
+    id="progreso"
+    type="range"
+    min="0"
+    [attr.max]="total"
+    step="1"
+    [value]="completadas().toString()"
+    (input)="actualizarProgreso($event)"
+  >
+
+  <div class="valores">
+    <p>signal(): completadas = {{ completadas() }}</p>
+    <p>computed(): progreso = {{ progreso() }}%</p>
+  </div>
+
+  <small>
+    Simulación didáctica. No representa el progreso real del usuario.
+  </small>
+
+</section>

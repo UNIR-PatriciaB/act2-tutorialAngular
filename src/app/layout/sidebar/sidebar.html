@@ -1,0 +1,43 @@
+<button
+  type="button"
+  class="menu-toggle"
+  (click)="toggleMenu()"
+  [attr.aria-expanded]="menuOpen()"
+  aria-controls="course-navigation">
+  {{ menuOpen() ? 'Ocultar lecciones' : 'Ver las lecciones' }}
+</button>
+
+<nav
+  id="course-navigation"
+  aria-label="Navegación del tutorial"
+  [class.is-open]="menuOpen()">
+
+  <a
+    routerLink="/"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    ariaCurrentWhenActive="page"
+    (click)="closeMenu()">
+    Inicio
+  </a>
+
+  @for (block of blocks; track block.title) {
+    <section>
+      <h3>{{ block.title }}</h3>
+
+      <ul>
+        @for (lesson of block.lessons; track lesson.id) {
+          <li>
+            <a
+              [routerLink]="['/leccion', lesson.id]"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenu()">
+              {{ lesson.number }}. {{ lesson.title }}
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</nav>

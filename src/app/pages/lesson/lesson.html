@@ -1,0 +1,127 @@
+@if (lesson(); as item) {
+  <p class="block-title">{{ item.block }}</p>
+  <h1>Lección {{ item.number }}. {{ item.title }}</h1>
+
+  @if (content(); as details) {
+    <p class="introduction">{{ details.introduction }}</p>
+
+    <section class="objectives">
+      <h2>Objetivos de aprendizaje</h2>
+
+      <ul>
+        @for (objective of details.objectives; track $index) {
+          <li>{{ objective }}</li>
+        }
+      </ul>
+    </section>
+
+    @for (section of details.sections; track section.heading) {
+      <section>
+        <h2>{{ section.heading }}</h2>
+
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+
+        @if (section.bullets; as bullets) {
+          <ul>
+            @for (bullet of bullets; track $index) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+        }
+
+        @if (section.code; as example) {
+          <div class="code-example">
+            <div class="code-language">{{ example.language }}</div>
+            <pre><code>{{ example.code }}</code></pre>
+          </div>
+        }
+
+        @if (section.image; as image) {
+          <figure>
+            <img [src]="image.src" [alt]="image.alt" loading="lazy">
+            <figcaption>{{ image.caption }}</figcaption>
+          </figure>
+        }
+
+        @if (section.note) {
+          <aside class="note">
+            <strong>Nota:</strong> {{ section.note }}
+          </aside>
+        }
+      </section>
+    }
+
+  @if (id() === 'binding') {
+    <app-binding-demo></app-binding-demo>
+  }
+
+  @if (id() === 'comunicacion') {
+  <app-communication-demo></app-communication-demo>
+}
+
+@if (id() === 'formularios') {
+  <app-forms-demo></app-forms-demo>
+}
+@if (id() === 'signals') {
+  <app-signals-demo></app-signals-demo>
+}
+
+    <section class="exercise">
+      <h2>Comprueba lo aprendido</h2>
+      <p>{{ details.exercise.question }}</p>
+
+      <details>
+        <summary>Ver respuesta</summary>
+        <p>{{ details.exercise.answer }}</p>
+      </details>
+    </section>
+
+    <section class="lesson-summary">
+      <h2>Resumen de la lección</h2>
+
+      <ul>
+        @for (point of details.summary; track $index) {
+          <li>{{ point }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="references">
+      <h2>Referencias y recursos</h2>
+
+      <ul>
+        @for (reference of details.references; track reference.url) {
+          <li>
+            <a [href]="reference.url"
+               target="_blank"
+               rel="noopener noreferrer">
+              {{ reference.title }}
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else {
+    <p>Contenido pendiente de desarrollo.</p>
+  }
+
+  <nav class="lesson-navigation" aria-label="Navegación entre lecciones">
+    @if (previous(); as prev) {
+      <a [routerLink]="['/leccion', prev.id]">
+        ← {{ prev.title }}
+      </a>
+    }
+
+    @if (next(); as following) {
+      <a class="next" [routerLink]="['/leccion', following.id]">
+        {{ following.title }} →
+      </a>
+    }
+  </nav>
+
+} @else {
+  <h1>Lección no encontrada</h1>
+  <a routerLink="/">Volver al inicio</a>
+}
